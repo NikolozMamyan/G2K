@@ -1,0 +1,9 @@
+Options -Indexes
+
+<FilesMatch "^(\.env(?:\..*)?|composer\.(json|lock))$">
+    Require all denied
+</FilesMatch>
+
+RewriteEngine On
+RewriteRule (^|/)\.(?!well-known(?:/|$)) - [F,L]
+RewriteRule ^(?:src|vendor|tests)(?:/|$) - [F,L]

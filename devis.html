@@ -9,10 +9,8 @@
   <link rel="icon" href="assets/web/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="assets/web/premium/barlow-condensed-extrabold.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="styles.css?v=ux-3">
-  <link rel="stylesheet" href="devis.css?v=ux-3">
-  <link rel="stylesheet" href="cookies.css?v=premium-20261119">
-  <script src="app.js?v=ux-3" defer></script>
-  <script src="cookies.js?v=premium-20261119" defer></script>
+  <link rel="stylesheet" href="devis.css?v=smtp-20261128">
+  <script src="app.js?v=smtp-20261128" defer></script>
 </head>
 <body class="g2k page-devis">
 <a class="skip-link" href="#contenu">Aller au contenu</a>
@@ -46,11 +44,12 @@
         <li class="si" data-step-indicator="2"><button type="button" data-goto="2" disabled><b>02</b><span>Le trajet</span></button></li>
         <li class="si" data-step-indicator="3"><button type="button" data-goto="3" disabled><b>03</b><span>Vos coordonnées</span></button></li>
       </ol>
-      <div class="info"><div><b>Notre base</b>8 rue Kellermann<br>67300 Schiltigheim</div><div><b>Votre transport</b>Déménagement · Livraison</div></div>
+      <div class="info"><div><b>Notre base</b>8 rue Kellermann<br>67300 Schiltigheim</div><div><b>Nous joindre</b><a href="tel:+33767252001">07 67 25 20 01</a><br><a href="mailto:contact.g2kexpress@gmail.com">contact.g2kexpress@gmail.com</a></div></div>
     </aside>
 
     <div class="card">
-      <form id="quote-form" novalidate>
+      <form id="quote-form" action="api/contact.php" method="post" novalidate>
+        <div class="visually-hidden" aria-hidden="true"><label for="website">Laissez ce champ vide</label><input id="website" name="website" tabindex="-1" autocomplete="off"></div>
         <div class="prog"><span class="prog-t" id="quote-step-label">Étape 1 / 3</span><div id="quote-progress" class="prog-bar" role="progressbar" aria-valuemin="1" aria-valuemax="3" aria-valuenow="1" aria-label="Progression de votre demande"><i style="width:33.3%"></i></div></div>
 
         <fieldset class="pane wizard-step" data-step="1">
@@ -88,16 +87,17 @@
             <div class="fld"><label for="email">E-mail <em>*</em></label><input class="inp" id="email" name="email" type="email" inputmode="email" autocomplete="email" placeholder="vous@exemple.fr" maxlength="254" required aria-describedby="email-error"><p id="email-error" class="err" hidden></p></div>
             <div class="fld full"><label for="message"><span id="message-label">Précisions</span> <small id="message-hint">— facultatif</small></label><textarea class="inp" id="message" name="message" rows="4" maxlength="3000" placeholder="Étage, ascenseur, accès, volume…" aria-describedby="message-error"></textarea><p id="message-error" class="err" hidden></p></div>
           </div>
-          <p class="privacy-note">* Champs obligatoires. Vos informations servent uniquement à traiter votre demande. <a href="confidentialite.html">À propos de vos données</a>.</p>
+          <p class="privacy-note">* Champs obligatoires pour vous répondre. G2K EXPRESS utilise vos coordonnées pour traiter votre demande de devis ou de contact, transmise par e-mail via Mailjet. Aucune inscription commerciale. <a href="confidentialite.html">Destinataires, conservation et exercice de vos droits</a>.</p>
         </fieldset>
 
+        <p id="quote-error" class="err quote-error" role="alert" tabindex="-1" hidden></p>
         <div class="acts"><button id="quote-back" class="back" type="button" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14 6-6 6 6 6"/></svg>Retour</button><button id="quote-next" class="btn btn-red" type="submit"><span>Continuer</span><svg class="arr" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15m-5-5 5 5-5 5"/></svg></button></div>
       </form>
 
       <section id="quote-success" class="pane success" aria-labelledby="success-title" hidden>
-        <div class="success-head"><div class="okic" aria-hidden="true"><svg width="40" height="40" viewBox="0 0 40 40" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M11 21l6 6 12-13"/></svg></div><p class="eyebrow">Demande enregistrée</p></div>
+        <div class="success-head"><div class="okic" aria-hidden="true"><svg width="40" height="40" viewBox="0 0 40 40" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M11 21l6 6 12-13"/></svg></div><p class="eyebrow">Demande envoyée</p></div>
         <h2 id="success-title" class="q" tabindex="-1">Merci<span id="success-name"></span> !<br><span class="red">On s’en occupe.</span></h2>
-        <p class="qs" role="status">Votre demande de <strong id="success-type">transport</strong> est bien prise en compte. Voici la suite :</p>
+        <p class="qs" role="status">Votre demande de <strong id="success-type">transport</strong> a été transmise par e-mail à notre équipe. Voici la suite :</p>
         <ol class="next-steps">
           <li><b>01</b><div><strong>Nous étudions votre demande</strong><span>Adresses, volume, date : nous préparons votre trajet.</span></div></li>
           <li><b>02</b><div><strong>Nous vous recontactons</strong><span>Par téléphone ou par e-mail, pour préciser si besoin.</span></div></li>
@@ -105,7 +105,7 @@
         </ol>
         <div class="acts"><a class="btn btn-red" href="index.html">Retour à l’accueil</a><button id="quote-reset" class="btn btn-line" type="button">Nouvelle demande</button></div>
       </section>
-      <noscript><p class="demo">Activez JavaScript pour préparer votre demande avec ce formulaire.</p></noscript>
+      <noscript><p class="demo">Pour nous contacter sans JavaScript, écrivez à <a href="mailto:contact.g2kexpress@gmail.com">contact.g2kexpress@gmail.com</a> ou appelez le <a href="tel:+33767252001">07 67 25 20 01</a>.</p></noscript>
     </div>
   </section>
 </main>

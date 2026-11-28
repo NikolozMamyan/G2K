@@ -1,6 +1,7 @@
 /.playwright-mcp/
 /.idea/
 /.vscode/
+/vendor/
 
 .DS_Store
 Thumbs.db

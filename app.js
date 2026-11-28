@@ -64,6 +64,7 @@
   const success = document.querySelector('#quote-success');
   const next = document.querySelector('#quote-next');
   const back = document.querySelector('#quote-back');
+  const submitError = document.querySelector('#quote-error');
   const addresses = document.querySelector('#quote-addresses');
   const labels = { livraison: 'livraison', demenagement: 'déménagement', question: 'renseignement' };
   const stepNames = { 1: 'Votre besoin', 2: 'Le trajet', 3: 'Vos coordonnées' };
@@ -73,6 +74,7 @@
   const message = field('message');
   let currentStep = 1;
   let reached = 1;
+  let submitting = false;
 
   const showStep = (step, focus = true) => {
     currentStep = step;
@@ -112,7 +114,10 @@
       input.closest('.opt').classList.toggle('sel', input.checked);
       input.removeAttribute('aria-invalid');
     });
-    form.querySelectorAll('[data-for]').forEach(group => { group.hidden = group.dataset.for !== value; });
+    form.querySelectorAll('[data-for]').forEach(group => {
+      group.hidden = group.dataset.for !== value;
+      group.querySelectorAll('input').forEach(input => { input.disabled = group.hidden; });
+    });
     const isQuestion = value === 'question';
     document.querySelector('#message-label').textContent = isQuestion ? 'Votre question' : 'Précisions';
     document.querySelector('#message-hint').textContent = isQuestion ? '*' : '— facultatif';
@@ -168,7 +173,9 @@
     });
     return firstInvalid;
   };
-  const goNext = () => {
+  const goNext = async () => {
+    if (submitting) return;
+    submitError.hidden = true;
     const invalid = validateStep(currentStep);
     if (invalid) { invalid.focus(); return; }
     const activeSteps = steps();
@@ -178,20 +185,55 @@
       const firstInvalid = validateStep(step);
       if (firstInvalid) { showStep(step, false); firstInvalid.focus(); return; }
     }
-    const firstName = field('name').value.trim().split(/\s+/)[0];
-    document.querySelector('#success-name').textContent = firstName ? ` ${firstName}` : '';
-    document.querySelector('#success-type').textContent = labels[type()];
-    form.hidden = true;
-    success.hidden = false;
-    document.querySelectorAll('[data-step-indicator]:not([hidden])').forEach(indicator => {
-      indicator.classList.remove('cur');
-      indicator.classList.add('ok');
-      indicator.removeAttribute('aria-current');
-      indicator.querySelector('button').disabled = true;
-    });
-    document.querySelector('.layout').classList.add('is-done');
-    document.querySelector('#success-title').focus({ preventScroll: true });
-    window.scrollTo({ top: 0, behavior: 'auto' });
+    const formData = new FormData(form);
+    const payload = Object.fromEntries(formData);
+    if (payload.type === 'livraison') payload.items = formData.getAll('items');
+    const fieldsets = [...form.querySelectorAll('fieldset')];
+    const disabledStates = fieldsets.map(fieldset => fieldset.disabled);
+    submitting = true;
+    next.disabled = true;
+    back.disabled = true;
+    form.setAttribute('aria-busy', 'true');
+    fieldsets.forEach(fieldset => { fieldset.disabled = true; });
+    document.querySelectorAll('[data-step-indicator] button').forEach(button => { button.disabled = true; });
+    next.querySelector('span').textContent = 'Envoi en cours…';
+    let errorMessage = '';
+    try {
+      const response = await fetch(form.action, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        body: JSON.stringify(payload),
+      });
+      const result = await response.json().catch(() => null);
+      if (!response.ok || result?.success !== true) {
+        errorMessage = typeof result?.message === 'string' ? result.message : 'L’envoi a échoué. Réessayez ou contactez-nous directement.';
+        throw new Error('Contact request failed');
+      }
+      const firstName = payload.name.trim().split(/\s+/)[0];
+      document.querySelector('#success-name').textContent = firstName ? ` ${firstName}` : '';
+      document.querySelector('#success-type').textContent = labels[payload.type];
+      form.hidden = true;
+      success.hidden = false;
+      document.querySelectorAll('[data-step-indicator]:not([hidden])').forEach(indicator => {
+        indicator.classList.remove('cur');
+        indicator.classList.add('ok');
+        indicator.removeAttribute('aria-current');
+      });
+      document.querySelector('.layout').classList.add('is-done');
+      document.querySelector('#success-title').focus({ preventScroll: true });
+      window.scrollTo({ top: 0, behavior: 'auto' });
+    } catch {
+      submitError.textContent = errorMessage || 'La connexion a été interrompue. Réessayez ou contactez-nous directement.';
+      submitError.hidden = false;
+      submitError.focus({ preventScroll: true });
+    } finally {
+      submitting = false;
+      next.disabled = false;
+      back.disabled = false;
+      form.removeAttribute('aria-busy');
+      fieldsets.forEach((fieldset, index) => { fieldset.disabled = disabledStates[index]; });
+      if (!form.hidden) showStep(currentStep, false);
+    }
   };
 
   form.querySelectorAll('input[name="type"]').forEach(input => {
@@ -230,6 +272,7 @@
     goNext();
   });
   document.querySelector('#quote-reset').addEventListener('click', () => {
+    submitError.hidden = true;
     form.reset();
     form.querySelectorAll('.inp').forEach(input => { clearError(input); input.classList.remove('good'); });
     success.hidden = true;

@@ -1,0 +1,21 @@
+{
+    "name": "g2k-express/website",
+    "description": "Site G2K Express et formulaire de contact.",
+    "type": "project",
+    "license": "proprietary",
+    "require": {
+        "php": "^8.2",
+        "ext-mbstring": "*",
+        "ext-openssl": "*",
+        "symfony/dotenv": "^7.4",
+        "symfony/mailer": "^7.4"
+    },
+    "autoload": {
+        "psr-4": {
+            "App\\": "src/"
+        }
+    },
+    "config": {
+        "sort-packages": true
+    }
+}
