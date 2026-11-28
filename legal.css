@@ -1,0 +1,19 @@
+.legal-main { padding-block: 90px 110px; }
+.legal-main h1 { margin: 28px 0; color: #f4f4f5; font: 800 clamp(54px, 7vw, 100px)/.95 'Barlow Condensed', sans-serif; text-transform: uppercase; }
+.accent { color: #d71920; }
+.legal-intro { max-width: 800px; font-size: 18px; color: #a1a1aa; }
+.legal-panel { max-width: 960px; margin-block: 40px; padding: 40px; border: 1px solid rgb(255 255 255 / 12%); background: #111114; }
+.legal-panel h2 { margin: 40px 0 18px; color: #f4f4f5; font: 700 28px/1.2 'Barlow Condensed', sans-serif; text-transform: uppercase; }
+.legal-panel p, .legal-panel li, .legal-panel dd { color: #b4b4bb; line-height: 1.8; overflow-wrap: anywhere; }
+.legal-panel dl { display: grid; grid-template-columns: minmax(180px, .6fr) minmax(0, 1fr); gap: 20px 28px; }
+.legal-panel dt { color: #e4e4e7; }
+.legal-panel dd { margin: 0; }
+.legal-panel a, .legal-back { text-decoration: underline; text-underline-offset: 4px; }
+.legal-panel .legal-notice { padding: 20px; margin-top: 0; color: #d4d4d8; background: rgb(215 25 32 / 6%); border-left: 2px solid #d71920; }
+@media (max-width: 700px) {
+  .legal-main { padding-block: 64px 80px; }
+  .legal-main h1 { font-size: clamp(36px, 11vw, 60px); }
+  .legal-panel { padding: 24px 20px; }
+  .legal-panel dl { grid-template-columns: minmax(0, 1fr); gap: 8px; }
+  .legal-panel dd { margin-bottom: 18px; }
+}

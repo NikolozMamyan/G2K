@@ -1,0 +1,13 @@
+/.playwright-mcp/
+/.idea/
+/.vscode/
+
+.DS_Store
+Thumbs.db
+Desktop.ini
+*.log
+
+.env
+.env.*
+!.env.example
+!.env.dist

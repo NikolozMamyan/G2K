@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#09090b">
+  <meta name="description" content="Préparez votre demande de déménagement ou de livraison avec G2K Express. Un formulaire simple, étape par étape.">
+  <title>Demander un devis — G2K Express</title>
+  <link rel="icon" href="assets/web/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/web/premium/barlow-condensed-extrabold.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="styles.css?v=ux-3">
+  <link rel="stylesheet" href="devis.css?v=ux-3">
+  <link rel="stylesheet" href="cookies.css?v=premium-20261119">
+  <script src="app.js?v=ux-3" defer></script>
+  <script src="cookies.js?v=premium-20261119" defer></script>
+</head>
+<body class="g2k page-devis">
+<a class="skip-link" href="#contenu">Aller au contenu</a>
+<header class="nav">
+  <div class="nav-in">
+    <a class="nav-logo" href="index.html" aria-label="G2K Express — accueil"><img src="assets/web/logo-g2k.svg" alt="G2K Express"></a>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="main-navigation"><span class="menu-lines" aria-hidden="true"></span><span class="menu-label">Menu</span></button>
+    <nav id="main-navigation" class="nav-links" aria-label="Navigation principale">
+      <a href="index.html">Accueil</a>
+      <a href="equipe.html">L'équipe</a>
+      <a href="parcours.html">Le parcours</a>
+    </nav>
+    <a class="btn btn-red on" href="devis.html" aria-current="page">Demander un devis</a>
+  </div>
+</header>
+<main id="contenu">
+  <section class="wrap layout" aria-labelledby="d-title">
+    <aside class="side">
+      <div class="side-intro">
+        <p class="eyebrow in1">Demande de devis</p>
+        <h1 id="d-title" class="disp top-h in2">Parlons de votre <span class="red">trajet.</span></h1>
+        <p class="quote-intro in3">Livraison, déménagement ou simple question : trois étapes rapides, et nous revenons vers vous avec une proposition adaptée.</p>
+        <ul class="quote-perks in3" aria-label="En bref">
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Environ 2 minutes</li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7.5 3v6c0 4.6-3.1 7.8-7.5 9.4C7.6 19.8 4.5 16.6 4.5 12V6z"/><path d="M8.8 12.2l2.2 2.2 4.4-4.5"/></svg>Sans engagement</li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/></svg>Un interlocuteur direct</li>
+        </ul>
+      </div>
+      <ol class="slist" aria-label="Étapes du formulaire">
+        <li class="si cur" data-step-indicator="1" aria-current="step"><button type="button" data-goto="1" disabled><b>01</b><span>Votre besoin</span></button></li>
+        <li class="si" data-step-indicator="2"><button type="button" data-goto="2" disabled><b>02</b><span>Le trajet</span></button></li>
+        <li class="si" data-step-indicator="3"><button type="button" data-goto="3" disabled><b>03</b><span>Vos coordonnées</span></button></li>
+      </ol>
+      <div class="info"><div><b>Notre base</b>8 rue Kellermann<br>67300 Schiltigheim</div><div><b>Votre transport</b>Déménagement · Livraison</div></div>
+    </aside>
+
+    <div class="card">
+      <form id="quote-form" novalidate>
+        <div class="prog"><span class="prog-t" id="quote-step-label">Étape 1 / 3</span><div id="quote-progress" class="prog-bar" role="progressbar" aria-valuemin="1" aria-valuemax="3" aria-valuenow="1" aria-label="Progression de votre demande"><i style="width:33.3%"></i></div></div>
+
+        <fieldset class="pane wizard-step" data-step="1">
+          <legend class="visually-hidden">Votre besoin</legend>
+          <h2 class="q" tabindex="-1">Quel est votre besoin ?</h2><p class="qs">Un clic suffit : nous adaptons la suite du formulaire.</p>
+          <div class="opts" role="radiogroup" aria-label="Type de demande" aria-describedby="type-error">
+            <label class="opt"><input type="radio" name="type" value="livraison" required><span class="opt-k" aria-hidden="true"></span><span class="opt-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M2 6h12v10H2zM14 9h4.5l3.5 3.5V16h-8"/><circle cx="6" cy="17.5" r="1.8"/><circle cx="17.5" cy="17.5" r="1.8"/></svg></span><span class="opt-t">Livraison</span><span class="opt-d">Meubles, objets volumineux : enlèvement et livraison.</span></label>
+            <label class="opt"><input type="radio" name="type" value="demenagement" required><span class="opt-k" aria-hidden="true"></span><span class="opt-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M3 10h8v10H3zM13 6h8v14h-8zM6 3h6v7M3 14h8M13 11h8"/></svg></span><span class="opt-t">Déménagement</span><span class="opt-d">Chargement, transport et déchargement de vos biens.</span></label>
+            <label class="opt"><input type="radio" name="type" value="question" required><span class="opt-k" aria-hidden="true"></span><span class="opt-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M4 5h16v11H9l-5 4zM10 9.2a2 2 0 1 1 2.8 1.8c-.5.3-.8.7-.8 1.2M12 14h.01"/></svg></span><span class="opt-t">Une question</span><span class="opt-d">Un renseignement avant de vous lancer ? Écrivez-nous.</span></label>
+          </div>
+          <p id="type-error" class="err" role="alert" hidden>Choisissez le type de votre demande pour continuer.</p>
+        </fieldset>
+
+        <fieldset class="pane wizard-step" id="quote-addresses" data-step="2" hidden>
+          <legend class="visually-hidden">Votre trajet</legend>
+          <h2 class="q" tabindex="-1">D’où à où ?</h2><p class="qs">Une adresse précise (rue, code postal, ville) nous aide à vous répondre plus vite.</p>
+          <div class="route-fields">
+            <div class="fld"><label for="pickup">Départ <em>*</em></label><div class="inp-wrap"><span class="inp-mark" aria-hidden="true">A</span><input class="inp" id="pickup" name="pickup" autocomplete="section-pickup street-address" placeholder="N°, rue, code postal, ville" minlength="5" maxlength="250" required aria-describedby="pickup-error"></div><p id="pickup-error" class="err" hidden></p></div>
+            <button type="button" class="swap-addresses" id="swap-addresses" aria-label="Inverser départ et arrivée" title="Inverser départ et arrivée"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4v16M7 20l-3-3M7 20l3-3M17 20V4M17 4l-3 3M17 4l3 3"/></svg></button>
+            <div class="fld"><label for="delivery">Arrivée <em>*</em></label><div class="inp-wrap"><span class="inp-mark is-end" aria-hidden="true">B</span><input class="inp" id="delivery" name="delivery" autocomplete="section-delivery street-address" placeholder="N°, rue, code postal, ville" minlength="5" maxlength="250" required aria-describedby="delivery-error"></div><p id="delivery-error" class="err" hidden></p></div>
+          </div>
+          <div class="grid2 extras">
+            <div class="fld"><label for="date">Date souhaitée <small>— facultatif</small></label><input class="inp" id="date" name="date" type="date"></div>
+            <div class="fld chips-fld" data-for="demenagement"><span class="lbl" id="home-label">Logement <small>— facultatif</small></span><div class="chips" role="radiogroup" aria-labelledby="home-label"><label><input type="radio" name="home" value="Studio"><span>Studio</span></label><label><input type="radio" name="home" value="2 pièces"><span>2 p.</span></label><label><input type="radio" name="home" value="3 pièces"><span>3 p.</span></label><label><input type="radio" name="home" value="4 pièces et +"><span>4 p. +</span></label><label><input type="radio" name="home" value="Maison"><span>Maison</span></label></div></div>
+            <div class="fld chips-fld" data-for="livraison"><span class="lbl" id="items-label">À transporter <small>— facultatif</small></span><div class="chips" role="group" aria-labelledby="items-label"><label><input type="checkbox" name="items" value="Meuble"><span>Meuble</span></label><label><input type="checkbox" name="items" value="Canapé"><span>Canapé</span></label><label><input type="checkbox" name="items" value="Électroménager"><span>Électroménager</span></label><label><input type="checkbox" name="items" value="Cartons"><span>Cartons</span></label><label><input type="checkbox" name="items" value="Autre"><span>Autre</span></label></div></div>
+          </div>
+        </fieldset>
+
+        <fieldset class="pane wizard-step" data-step="3" hidden>
+          <legend class="visually-hidden">Vos coordonnées</legend>
+          <h2 class="q" tabindex="-1">Comment vous joindre ?</h2><p class="qs">Dernière étape : nous vous recontactons au sujet de votre demande.</p>
+          <div class="grid2">
+            <div class="fld full"><label for="name">Nom complet <em>*</em></label><input class="inp" id="name" name="name" autocomplete="name" placeholder="Prénom Nom" minlength="2" maxlength="120" required aria-describedby="name-error"><p id="name-error" class="err" hidden></p></div>
+            <div class="fld"><label for="phone">Téléphone <em>*</em></label><input class="inp" id="phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="06 12 34 56 78" maxlength="30" required aria-describedby="phone-error"><p id="phone-error" class="err" hidden></p></div>
+            <div class="fld"><label for="email">E-mail <em>*</em></label><input class="inp" id="email" name="email" type="email" inputmode="email" autocomplete="email" placeholder="vous@exemple.fr" maxlength="254" required aria-describedby="email-error"><p id="email-error" class="err" hidden></p></div>
+            <div class="fld full"><label for="message"><span id="message-label">Précisions</span> <small id="message-hint">— facultatif</small></label><textarea class="inp" id="message" name="message" rows="4" maxlength="3000" placeholder="Étage, ascenseur, accès, volume…" aria-describedby="message-error"></textarea><p id="message-error" class="err" hidden></p></div>
+          </div>
+          <p class="privacy-note">* Champs obligatoires. Vos informations servent uniquement à traiter votre demande. <a href="confidentialite.html">À propos de vos données</a>.</p>
+        </fieldset>
+
+        <div class="acts"><button id="quote-back" class="back" type="button" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14 6-6 6 6 6"/></svg>Retour</button><button id="quote-next" class="btn btn-red" type="submit"><span>Continuer</span><svg class="arr" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15m-5-5 5 5-5 5"/></svg></button></div>
+      </form>
+
+      <section id="quote-success" class="pane success" aria-labelledby="success-title" hidden>
+        <div class="success-head"><div class="okic" aria-hidden="true"><svg width="40" height="40" viewBox="0 0 40 40" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M11 21l6 6 12-13"/></svg></div><p class="eyebrow">Demande enregistrée</p></div>
+        <h2 id="success-title" class="q" tabindex="-1">Merci<span id="success-name"></span> !<br><span class="red">On s’en occupe.</span></h2>
+        <p class="qs" role="status">Votre demande de <strong id="success-type">transport</strong> est bien prise en compte. Voici la suite :</p>
+        <ol class="next-steps">
+          <li><b>01</b><div><strong>Nous étudions votre demande</strong><span>Adresses, volume, date : nous préparons votre trajet.</span></div></li>
+          <li><b>02</b><div><strong>Nous vous recontactons</strong><span>Par téléphone ou par e-mail, pour préciser si besoin.</span></div></li>
+          <li><b>03</b><div><strong>Vous recevez votre proposition</strong><span>Claire, adaptée, sans engagement.</span></div></li>
+        </ol>
+        <div class="acts"><a class="btn btn-red" href="index.html">Retour à l’accueil</a><button id="quote-reset" class="btn btn-line" type="button">Nouvelle demande</button></div>
+      </section>
+      <noscript><p class="demo">Activez JavaScript pour préparer votre demande avec ce formulaire.</p></noscript>
+    </div>
+  </section>
+</main>
+<footer class="foot">
+  <div class="foot-in">
+    <div><a href="index.html" aria-label="G2K Express — Accueil"><img class="footer-logo" src="assets/web/logo-g2k.svg" alt="G2K Express" width="144" height="51" loading="lazy"></a><p class="footer-tagline">Déménagement · Livraison</p></div>
+    <div><h4>Navigation</h4><ul><li><a href="index.html">Accueil</a></li><li><a href="equipe.html">L’équipe</a></li><li><a href="parcours.html">Le parcours</a></li></ul></div>
+    <div><h4>Notre base</h4><address>8 rue Kellermann<br>67300 Schiltigheim<br>Alsace, France</address><a class="footer-contact" href="devis.html?besoin=question">Poser une question</a></div>
+    <div><h4>Votre projet</h4><p class="footer-project">Une demande en quelques étapes, une proposition adaptée à votre trajet.</p><a class="btn btn-red" href="devis.html">Demander un devis</a></div>
+  </div>
+  <div class="foot-bot"><span>© 2026 G2K Express</span><nav aria-label="Informations légales"><a href="mentions-legales.html">Mentions légales</a><a href="confidentialite.html">Confidentialité</a></nav><button class="motion-toggle" type="button" aria-pressed="false" data-motion-toggle>Mettre les animations en pause</button></div>
+</footer>
+</body>
+</html>
