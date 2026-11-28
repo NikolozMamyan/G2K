@@ -84,7 +84,7 @@ try {
     $service = new ContactService(
         new Mailer($transport),
         new Address($_ENV['MAIL_FROM_EMAIL'] ?? $_SERVER['MAIL_FROM_EMAIL'] ?? 'contact.g2kexpress@gmail.com', $_ENV['MAIL_FROM_NAME'] ?? $_SERVER['MAIL_FROM_NAME'] ?? 'G2K Express'),
-        new Address('contact.g2kexpress@gmail.com', 'G2K Express'),
+        new Address($_ENV['MAIL_TO_EMAIL'] ?? $_SERVER['MAIL_TO_EMAIL'] ?? 'contact.g2kexpress@gmail.com', 'G2K Express'),
         $limiter,
     );
     $service->send($input, $_SERVER['REMOTE_ADDR'] ?? 'unknown');

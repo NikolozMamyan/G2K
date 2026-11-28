@@ -51,7 +51,7 @@ try {
     $service = new ContactService(
         $mailer,
         new Address('sender@example.com', 'G2K Express'),
-        new Address('contact.g2kexpress@gmail.com'),
+        new Address('test-recipient@example.com'),
         new ContactRateLimiter($rateFile, 'test-secret'),
     );
     $delivery = [
@@ -67,7 +67,7 @@ try {
     ];
     $service->send($delivery, '203.0.113.10');
     $email = $mailer->messages[0];
-    check($email->getTo()[0]->getAddress() === 'contact.g2kexpress@gmail.com', 'Recipient must stay fixed.');
+    check($email->getTo()[0]->getAddress() === 'test-recipient@example.com', 'Recipient must come from server configuration.');
     check($email->getFrom()[0]->getAddress() === 'sender@example.com', 'Sender must come from server configuration.');
     check($email->getReplyTo()[0]->getAddress() === 'camille@example.com', 'Reply-To must reach the customer.');
     check(str_contains($email->getTextBody(), $delivery['pickup']) && str_contains($email->getTextBody(), 'Canapé, Cartons'), 'Delivery details missing.');
